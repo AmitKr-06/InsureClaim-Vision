@@ -1,0 +1,608 @@
+[
+  {
+    "image": "003248.jpg",
+    "damage_count": 1,
+    "image_severity": "moderate_or_severe",
+    "image_severity_prob": 0.8758,
+    "estimated_cost_low_inr": 14569.0,
+    "estimated_cost_high_inr": 21854.0,
+    "breakdown": [
+      {
+        "damage_type": "glass shatter",
+        "confidence": 0.9,
+        "box_area_pct": 92.05,
+        "unit_cost_inr": 8000,
+        "model_multiplier": 2.28,
+        "instance_cost_low_inr": 14569.0,
+        "instance_cost_high_inr": 21854.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "000532.jpg",
+    "damage_count": 3,
+    "image_severity": "moderate_or_severe",
+    "image_severity_prob": 0.7682,
+    "estimated_cost_low_inr": 19994.0,
+    "estimated_cost_high_inr": 29991.0,
+    "breakdown": [
+      {
+        "damage_type": "lamp broken",
+        "confidence": 0.788,
+        "box_area_pct": 43.02,
+        "unit_cost_inr": 5000,
+        "model_multiplier": 2.08,
+        "instance_cost_low_inr": 8331.0,
+        "instance_cost_high_inr": 12496.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.651,
+        "box_area_pct": 3.38,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 2.08,
+        "instance_cost_low_inr": 4165.0,
+        "instance_cost_high_inr": 6248.0
+      },
+      {
+        "damage_type": "dent",
+        "confidence": 0.593,
+        "box_area_pct": 17.67,
+        "unit_cost_inr": 4500,
+        "model_multiplier": 2.08,
+        "instance_cost_low_inr": 7498.0,
+        "instance_cost_high_inr": 11247.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "000110.jpg",
+    "damage_count": 1,
+    "image_severity": "minor",
+    "image_severity_prob": 0.0293,
+    "estimated_cost_low_inr": 2000.0,
+    "estimated_cost_high_inr": 3000.0,
+    "breakdown": [
+      {
+        "damage_type": "scratch",
+        "confidence": 0.783,
+        "box_area_pct": 3.74,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.0,
+        "instance_cost_low_inr": 2000.0,
+        "instance_cost_high_inr": 3000.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "003722.jpg",
+    "damage_count": 1,
+    "image_severity": "moderate_or_severe",
+    "image_severity_prob": 0.7524,
+    "estimated_cost_low_inr": 13147.0,
+    "estimated_cost_high_inr": 19721.0,
+    "breakdown": [
+      {
+        "damage_type": "glass shatter",
+        "confidence": 0.914,
+        "box_area_pct": 99.64,
+        "unit_cost_inr": 8000,
+        "model_multiplier": 2.05,
+        "instance_cost_low_inr": 13147.0,
+        "instance_cost_high_inr": 19721.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "001373.jpg",
+    "damage_count": 2,
+    "image_severity": "minor",
+    "image_severity_prob": 0.2658,
+    "estimated_cost_low_inr": 7200.0,
+    "estimated_cost_high_inr": 10800.0,
+    "breakdown": [
+      {
+        "damage_type": "dent",
+        "confidence": 0.631,
+        "box_area_pct": 15.48,
+        "unit_cost_inr": 4500,
+        "model_multiplier": 1.0,
+        "instance_cost_low_inr": 3600.0,
+        "instance_cost_high_inr": 5400.0
+      },
+      {
+        "damage_type": "dent",
+        "confidence": 0.352,
+        "box_area_pct": 31.37,
+        "unit_cost_inr": 4500,
+        "model_multiplier": 1.0,
+        "instance_cost_low_inr": 3600.0,
+        "instance_cost_high_inr": 5400.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "001242.jpg",
+    "damage_count": 1,
+    "image_severity": "moderate_or_severe",
+    "image_severity_prob": 0.4634,
+    "estimated_cost_low_inr": 6136.0,
+    "estimated_cost_high_inr": 9204.0,
+    "breakdown": [
+      {
+        "damage_type": "lamp broken",
+        "confidence": 0.888,
+        "box_area_pct": 19.16,
+        "unit_cost_inr": 5000,
+        "model_multiplier": 1.53,
+        "instance_cost_low_inr": 6136.0,
+        "instance_cost_high_inr": 9204.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "001135.jpg",
+    "damage_count": 1,
+    "image_severity": "minor",
+    "image_severity_prob": 0.1672,
+    "estimated_cost_low_inr": 2000.0,
+    "estimated_cost_high_inr": 3000.0,
+    "breakdown": [
+      {
+        "damage_type": "scratch",
+        "confidence": 0.529,
+        "box_area_pct": 6.82,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.0,
+        "instance_cost_low_inr": 2000.0,
+        "instance_cost_high_inr": 3000.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "000671.jpg",
+    "damage_count": 1,
+    "image_severity": "minor",
+    "image_severity_prob": 0.2168,
+    "estimated_cost_low_inr": 2400.0,
+    "estimated_cost_high_inr": 3600.0,
+    "breakdown": [
+      {
+        "damage_type": "tire flat",
+        "confidence": 0.931,
+        "box_area_pct": 42.49,
+        "unit_cost_inr": 3000,
+        "model_multiplier": 1.0,
+        "instance_cost_low_inr": 2400.0,
+        "instance_cost_high_inr": 3600.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "003710.jpg",
+    "damage_count": 1,
+    "image_severity": "minor",
+    "image_severity_prob": 0.083,
+    "estimated_cost_low_inr": 2000.0,
+    "estimated_cost_high_inr": 3000.0,
+    "breakdown": [
+      {
+        "damage_type": "scratch",
+        "confidence": 0.407,
+        "box_area_pct": 3.17,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.0,
+        "instance_cost_low_inr": 2000.0,
+        "instance_cost_high_inr": 3000.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "000492.jpg",
+    "damage_count": 1,
+    "image_severity": "moderate_or_severe",
+    "image_severity_prob": 0.5707,
+    "estimated_cost_low_inr": 3455.0,
+    "estimated_cost_high_inr": 5182.0,
+    "breakdown": [
+      {
+        "damage_type": "scratch",
+        "confidence": 0.446,
+        "box_area_pct": 43.23,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.73,
+        "instance_cost_low_inr": 3455.0,
+        "instance_cost_high_inr": 5182.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "003431.jpg",
+    "damage_count": 9,
+    "image_severity": "moderate_or_severe",
+    "image_severity_prob": 0.3638,
+    "estimated_cost_low_inr": 33059.0,
+    "estimated_cost_high_inr": 49589.0,
+    "breakdown": [
+      {
+        "damage_type": "scratch",
+        "confidence": 0.58,
+        "box_area_pct": 2.7,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.35,
+        "instance_cost_low_inr": 2710.0,
+        "instance_cost_high_inr": 4065.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.507,
+        "box_area_pct": 4.11,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.35,
+        "instance_cost_low_inr": 2710.0,
+        "instance_cost_high_inr": 4065.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.463,
+        "box_area_pct": 8.46,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.35,
+        "instance_cost_low_inr": 2710.0,
+        "instance_cost_high_inr": 4065.0
+      },
+      {
+        "damage_type": "dent",
+        "confidence": 0.457,
+        "box_area_pct": 1.08,
+        "unit_cost_inr": 4500,
+        "model_multiplier": 1.35,
+        "instance_cost_low_inr": 4878.0,
+        "instance_cost_high_inr": 7316.0
+      },
+      {
+        "damage_type": "dent",
+        "confidence": 0.449,
+        "box_area_pct": 2.28,
+        "unit_cost_inr": 4500,
+        "model_multiplier": 1.35,
+        "instance_cost_low_inr": 4878.0,
+        "instance_cost_high_inr": 7316.0
+      },
+      {
+        "damage_type": "dent",
+        "confidence": 0.449,
+        "box_area_pct": 3.29,
+        "unit_cost_inr": 4500,
+        "model_multiplier": 1.35,
+        "instance_cost_low_inr": 4878.0,
+        "instance_cost_high_inr": 7316.0
+      },
+      {
+        "damage_type": "dent",
+        "confidence": 0.428,
+        "box_area_pct": 1.03,
+        "unit_cost_inr": 4500,
+        "model_multiplier": 1.35,
+        "instance_cost_low_inr": 4878.0,
+        "instance_cost_high_inr": 7316.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.333,
+        "box_area_pct": 9.46,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.35,
+        "instance_cost_low_inr": 2710.0,
+        "instance_cost_high_inr": 4065.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.308,
+        "box_area_pct": 0.66,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.35,
+        "instance_cost_low_inr": 2710.0,
+        "instance_cost_high_inr": 4065.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "003721.jpg",
+    "damage_count": 1,
+    "image_severity": "moderate_or_severe",
+    "image_severity_prob": 0.8024,
+    "estimated_cost_low_inr": 13724.0,
+    "estimated_cost_high_inr": 20586.0,
+    "breakdown": [
+      {
+        "damage_type": "glass shatter",
+        "confidence": 0.919,
+        "box_area_pct": 97.92,
+        "unit_cost_inr": 8000,
+        "model_multiplier": 2.14,
+        "instance_cost_low_inr": 13724.0,
+        "instance_cost_high_inr": 20586.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "002753.jpg",
+    "damage_count": 3,
+    "image_severity": "minor",
+    "image_severity_prob": 0.2756,
+    "estimated_cost_low_inr": 6000.0,
+    "estimated_cost_high_inr": 9000.0,
+    "breakdown": [
+      {
+        "damage_type": "scratch",
+        "confidence": 0.608,
+        "box_area_pct": 24.21,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.0,
+        "instance_cost_low_inr": 2000.0,
+        "instance_cost_high_inr": 3000.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.573,
+        "box_area_pct": 2.96,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.0,
+        "instance_cost_low_inr": 2000.0,
+        "instance_cost_high_inr": 3000.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.448,
+        "box_area_pct": 0.54,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.0,
+        "instance_cost_low_inr": 2000.0,
+        "instance_cost_high_inr": 3000.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "000407.jpg",
+    "damage_count": 4,
+    "image_severity": "moderate_or_severe",
+    "image_severity_prob": 0.7671,
+    "estimated_cost_low_inr": 24138.0,
+    "estimated_cost_high_inr": 36206.0,
+    "breakdown": [
+      {
+        "damage_type": "lamp broken",
+        "confidence": 0.938,
+        "box_area_pct": 20.5,
+        "unit_cost_inr": 5000,
+        "model_multiplier": 2.08,
+        "instance_cost_low_inr": 8323.0,
+        "instance_cost_high_inr": 12485.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.757,
+        "box_area_pct": 19.56,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 2.08,
+        "instance_cost_low_inr": 4162.0,
+        "instance_cost_high_inr": 6242.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.74,
+        "box_area_pct": 3.92,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 2.08,
+        "instance_cost_low_inr": 4162.0,
+        "instance_cost_high_inr": 6242.0
+      },
+      {
+        "damage_type": "dent",
+        "confidence": 0.639,
+        "box_area_pct": 10.75,
+        "unit_cost_inr": 4500,
+        "model_multiplier": 2.08,
+        "instance_cost_low_inr": 7491.0,
+        "instance_cost_high_inr": 11236.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "002992.jpg",
+    "damage_count": 3,
+    "image_severity": "moderate_or_severe",
+    "image_severity_prob": 0.3308,
+    "estimated_cost_low_inr": 7773.0,
+    "estimated_cost_high_inr": 11660.0,
+    "breakdown": [
+      {
+        "damage_type": "scratch",
+        "confidence": 0.813,
+        "box_area_pct": 6.19,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.3,
+        "instance_cost_low_inr": 2591.0,
+        "instance_cost_high_inr": 3887.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.504,
+        "box_area_pct": 3.81,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.3,
+        "instance_cost_low_inr": 2591.0,
+        "instance_cost_high_inr": 3887.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.317,
+        "box_area_pct": 20.21,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.3,
+        "instance_cost_low_inr": 2591.0,
+        "instance_cost_high_inr": 3887.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "002129.jpg",
+    "damage_count": 1,
+    "image_severity": "minor",
+    "image_severity_prob": 0.1779,
+    "estimated_cost_low_inr": 2000.0,
+    "estimated_cost_high_inr": 3000.0,
+    "breakdown": [
+      {
+        "damage_type": "scratch",
+        "confidence": 0.725,
+        "box_area_pct": 46.33,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.0,
+        "instance_cost_low_inr": 2000.0,
+        "instance_cost_high_inr": 3000.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "000157.jpg",
+    "damage_count": 2,
+    "image_severity": "minor",
+    "image_severity_prob": 0.0399,
+    "estimated_cost_low_inr": 5600.0,
+    "estimated_cost_high_inr": 8400.0,
+    "breakdown": [
+      {
+        "damage_type": "crack",
+        "confidence": 0.734,
+        "box_area_pct": 3.45,
+        "unit_cost_inr": 3500,
+        "model_multiplier": 1.0,
+        "instance_cost_low_inr": 2800.0,
+        "instance_cost_high_inr": 4200.0
+      },
+      {
+        "damage_type": "crack",
+        "confidence": 0.513,
+        "box_area_pct": 0.95,
+        "unit_cost_inr": 3500,
+        "model_multiplier": 1.0,
+        "instance_cost_low_inr": 2800.0,
+        "instance_cost_high_inr": 4200.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "000149.jpg",
+    "damage_count": 0,
+    "image_severity": "none",
+    "image_severity_prob": 0.0,
+    "estimated_cost_low_inr": 0,
+    "estimated_cost_high_inr": 0,
+    "breakdown": [],
+    "disclaimer": "No damage detected above confidence threshold."
+  },
+  {
+    "image": "000439.jpg",
+    "damage_count": 3,
+    "image_severity": "moderate_or_severe",
+    "image_severity_prob": 0.723,
+    "estimated_cost_low_inr": 19213.0,
+    "estimated_cost_high_inr": 28819.0,
+    "breakdown": [
+      {
+        "damage_type": "lamp broken",
+        "confidence": 0.812,
+        "box_area_pct": 21.42,
+        "unit_cost_inr": 5000,
+        "model_multiplier": 2.0,
+        "instance_cost_low_inr": 8005.0,
+        "instance_cost_high_inr": 12008.0
+      },
+      {
+        "damage_type": "dent",
+        "confidence": 0.683,
+        "box_area_pct": 21.45,
+        "unit_cost_inr": 4500,
+        "model_multiplier": 2.0,
+        "instance_cost_low_inr": 7205.0,
+        "instance_cost_high_inr": 10807.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.617,
+        "box_area_pct": 5.12,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 2.0,
+        "instance_cost_low_inr": 4003.0,
+        "instance_cost_high_inr": 6004.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  },
+  {
+    "image": "001120.jpg",
+    "damage_count": 4,
+    "image_severity": "moderate_or_severe",
+    "image_severity_prob": 0.6911,
+    "estimated_cost_low_inr": 24105.0,
+    "estimated_cost_high_inr": 36157.0,
+    "breakdown": [
+      {
+        "damage_type": "lamp broken",
+        "confidence": 0.788,
+        "box_area_pct": 7.27,
+        "unit_cost_inr": 5000,
+        "model_multiplier": 1.94,
+        "instance_cost_low_inr": 7776.0,
+        "instance_cost_high_inr": 11664.0
+      },
+      {
+        "damage_type": "dent",
+        "confidence": 0.695,
+        "box_area_pct": 9.34,
+        "unit_cost_inr": 4500,
+        "model_multiplier": 1.94,
+        "instance_cost_low_inr": 6998.0,
+        "instance_cost_high_inr": 10497.0
+      },
+      {
+        "damage_type": "scratch",
+        "confidence": 0.548,
+        "box_area_pct": 1.48,
+        "unit_cost_inr": 2500,
+        "model_multiplier": 1.94,
+        "instance_cost_low_inr": 3888.0,
+        "instance_cost_high_inr": 5832.0
+      },
+      {
+        "damage_type": "crack",
+        "confidence": 0.485,
+        "box_area_pct": 0.15,
+        "unit_cost_inr": 3500,
+        "model_multiplier": 1.94,
+        "instance_cost_low_inr": 5443.0,
+        "instance_cost_high_inr": 8165.0
+      }
+    ],
+    "disclaimer": "Illustrative estimate (INR, Indian repair market rates). NOT a validated insurance quote. Human inspection required."
+  }
+]

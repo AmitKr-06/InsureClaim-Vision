@@ -1,0 +1,9 @@
+features,n_feat,model,roc_auc,pr_auc
+all YOLO features,24,LogReg,0.853 +- 0.069,0.933 +- 0.039
+all YOLO features,24,CatBoost,0.836 +- 0.058,0.924 +- 0.030
+no component features,17,LogReg,0.846 +- 0.070,0.925 +- 0.042
+no component features,17,CatBoost,0.833 +- 0.059,0.922 +- 0.035
+no area features,16,LogReg,0.858 +- 0.069,0.939 +- 0.037
+no area features,16,CatBoost,0.835 +- 0.059,0.925 +- 0.032
+counts + confidence only,10,LogReg,0.852 +- 0.069,0.933 +- 0.037
+counts + confidence only,10,CatBoost,0.840 +- 0.065,0.928 +- 0.036

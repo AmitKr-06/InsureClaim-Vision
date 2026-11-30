@@ -1,0 +1,10 @@
+,TN_minor_correct,FP_minor_wrong,FN_modplus_wrong,TP_modplus_correct
+mask_area_pct,12.801,35.672,17.01,41.098
+has_component,0.087,0.625,0.273,0.787
+n_classes,1.154,1.514,1.091,1.72
+n_high_conf_damage,0.731,1.014,0.636,1.267
+crack_count,0.135,0.194,0.091,0.32
+max_conf,0.728,0.807,0.714,0.849
+glass_count,0.01,0.153,0.0,0.427
+damage_density,0.981,1.0,1.0,1.0
+mean_conf,0.681,0.725,0.661,0.761

@@ -1,0 +1,56 @@
+key,image,split,label_final,sampling,prob,err,n_gt,gt_cls,gt_box_area,auto_category,manual_category,action
+val/002206.jpg,002206.jpg,val,minor,random,0.1611336178100649,FP,1,frozenset({1}),9.12596149925037,6 overcounted detections,overcounted detections,keep as limitation
+val/001511.jpg,001511.jpg,val,moderate,random,0.1255894823525509,FN,3,frozenset({1}),18.24569134932533,1 YOLO missed instances,YOLO missed instances,fix detector
+val/002255.jpg,002255.jpg,val,minor,random,0.2129523054956198,FP,2,frozenset({1}),26.21588575712143,1 YOLO missed instances,label ambiguous (cosmetic vs structural),review label
+val/002577.jpg,002577.jpg,val,minor,random,0.3557711065679047,FP,2,frozenset({1}),6.77366406666666,2 YOLO wrong class,overcounted detections,keep as limitation
+val/002579.jpg,002579.jpg,val,minor,random,0.6717236909104906,FP,3,"frozenset({0, 1})",33.860087519999986,1 YOLO missed instances,label looks wrong,review label
+val/000352.jpg,000352.jpg,val,minor,random,0.2941919843405794,FP,1,frozenset({1}),9.65487819277108,4/5 label ambiguous or cosmetic-vs-structural (check manually),label ambiguous (cosmetic vs structural),review label
+val/003373.jpg,003373.jpg,val,minor,random,0.5704240762751633,FP,1,frozenset({4}),48.017,4/5 label ambiguous or cosmetic-vs-structural (check manually),label looks wrong,review label
+val/001308.jpg,001308.jpg,val,minor,random,0.1624983514971099,FP,1,frozenset({1}),36.08121439577039,1 YOLO missed instances,YOLO missed instances,fix detector
+val/002992.jpg,002992.jpg,val,minor,random,0.2000538754495004,FP,5,frozenset({1}),28.08793830666664,1 YOLO missed instances,overcounted detections,keep as limitation
+val/001825.jpg,001825.jpg,val,minor,random,0.2258459233537521,FP,1,frozenset({1}),45.20629397301349,4/5 label ambiguous or cosmetic-vs-structural (check manually),label ambiguous (cosmetic vs structural),review label
+val/003577.jpg,003577.jpg,val,minor,random,0.1878515688625155,FP,2,frozenset({1}),28.12733501497005,1 YOLO missed instances,box area inaccurate,fix detector
+val/003707.jpg,003707.jpg,val,minor,random,0.1783886411933152,FP,2,frozenset({1}),15.11998347978909,1 YOLO missed instances,label ambiguous (cosmetic vs structural),review label
+val/002254.jpg,002254.jpg,val,minor,random,0.1515496467040511,FP,2,frozenset({1}),34.025142728635686,3 box area inaccurate,overcounted detections,keep as limitation
+val/002215.jpg,002215.jpg,val,severe,random,0.1329072500376028,FN,1,frozenset({1}),32.52549658210948,4/5 label ambiguous or cosmetic-vs-structural (check manually),YOLO missed instances,fix detector
+val/001540.jpg,001540.jpg,val,minor,random,0.4025977881676875,FP,1,frozenset({0}),10.67726164917541,4/5 label ambiguous or cosmetic-vs-structural (check manually),label ambiguous (cosmetic vs structural),review label
+val/003214.jpg,003214.jpg,val,minor,random,0.1960357363933249,FP,1,frozenset({1}),7.915079100449771,4/5 label ambiguous or cosmetic-vs-structural (check manually),label ambiguous (cosmetic vs structural),review label
+val/002924.jpg,002924.jpg,val,minor,random,0.335909000827569,FP,1,frozenset({0}),9.277231244377807,2 YOLO wrong class,box area inaccurate,fix detector
+val/002791.jpg,002791.jpg,val,minor,random,0.4398462615625568,FP,1,frozenset({1}),30.26606821589205,4/5 label ambiguous or cosmetic-vs-structural (check manually),overcounted detections,keep as limitation
+val/002826.jpg,002826.jpg,val,minor,random,0.179585621160669,FP,3,frozenset({1}),19.30830834666666,4/5 label ambiguous or cosmetic-vs-structural (check manually),label ambiguous (cosmetic vs structural),review label
+val/002093.jpg,002093.jpg,val,minor,random,0.5113550779168093,FP,1,frozenset({1}),9.00577148203592,2 YOLO wrong class,box area inaccurate,fix detector
+val/002332.jpg,002332.jpg,val,minor,random,0.4492667961386328,FP,1,frozenset({1}),51.27403815592204,4/5 label ambiguous or cosmetic-vs-structural (check manually),label ambiguous (cosmetic vs structural),review label
+val/001852.jpg,001852.jpg,val,minor,random,0.4507701113408882,FP,2,frozenset({1}),14.48524231999999,2 YOLO wrong class,,
+val/003478.jpg,003478.jpg,val,minor,random,0.1680330959573213,FP,2,frozenset({1}),13.571837499999988,3 box area inaccurate,label looks wrong,review label
+val/002923.jpg,002923.jpg,val,minor,random,0.4314991111413884,FP,1,frozenset({0}),6.91778451274363,4/5 label ambiguous or cosmetic-vs-structural (check manually),label ambiguous (cosmetic vs structural),review label
+val/001505.jpg,001505.jpg,val,minor,random,0.358229553818926,FP,1,frozenset({0}),2.7873076731793898,4/5 label ambiguous or cosmetic-vs-structural (check manually),label ambiguous (cosmetic vs structural),review label
+val/002115.jpg,002115.jpg,val,minor,random,0.6161451015119479,FP,3,"frozenset({0, 1})",40.052805353925336,1 YOLO missed instances,label ambiguous (cosmetic vs structural),review label
+val/003635.jpg,003635.jpg,val,minor,random,0.2247958902819854,FP,2,frozenset({1}),21.12054678247733,6 overcounted detections,overcounted detections,keep as limitation
+val/003018.jpg,003018.jpg,val,minor,random,0.1643599456430116,FP,2,frozenset({1}),32.87455269333333,3 box area inaccurate,label ambiguous (cosmetic vs structural),review label
+val/001722.jpg,001722.jpg,val,minor,random,0.1519306439649565,FP,2,frozenset({1}),6.56336359327216,4/5 label ambiguous or cosmetic-vs-structural (check manually),overcounted detections,keep as limitation
+val/002893.jpg,002893.jpg,val,minor,random,0.1826507640367191,FP,2,"frozenset({0, 1})",52.87981200842695,2 YOLO wrong class,overcounted detections,keep as limitation
+val/003271.jpg,003271.jpg,val,minor,random,0.4599423087271111,FP,2,frozenset({0}),43.62937191265059,1 YOLO missed instances,label ambiguous (cosmetic vs structural),review label
+val/000483.jpg,000483.jpg,val,minor,random,0.6046189156987779,FP,2,"frozenset({0, 1})",13.24258265367316,4/5 label ambiguous or cosmetic-vs-structural (check manually),overcounted detections,keep as limitation
+val/003770.jpg,003770.jpg,val,minor,random,0.9640763706328994,FP,1,frozenset({3}),47.84690086956521,4/5 label ambiguous or cosmetic-vs-structural (check manually),label looks wrong,review label
+val/000892.jpg,000892.jpg,val,moderate,random,0.0947381391545088,FN,3,"frozenset({0, 2})",8.82309812593702,1 YOLO missed instances,YOLO missed instances,fix detector
+val/003284.jpg,003284.jpg,val,minor,random,0.4577305715984902,FP,4,frozenset({1}),47.84392191904048,1 YOLO missed instances,label ambiguous (cosmetic vs structural),review label
+val/003371.jpg,003371.jpg,val,minor,random,0.9025208161116692,FP,1,frozenset({4}),55.94384785401459,4/5 label ambiguous or cosmetic-vs-structural (check manually),label looks wrong,review label
+val/002754.jpg,002754.jpg,val,minor,random,0.5003735504226777,FP,2,frozenset({1}),63.27791445333333,2 YOLO wrong class,label ambiguous (cosmetic vs structural),review label
+val/003348.jpg,003348.jpg,val,minor,random,0.6019341267896053,FP,2,"frozenset({1, 4})",17.359461736526942,4/5 label ambiguous or cosmetic-vs-structural (check manually),label ambiguous (cosmetic vs structural),review label
+val/003704.jpg,003704.jpg,val,minor,random,0.2067368879074979,FP,1,frozenset({1}),34.69354542728636,4/5 label ambiguous or cosmetic-vs-structural (check manually),label ambiguous (cosmetic vs structural),review label
+val/002954.jpg,002954.jpg,val,minor,random,0.3551707968236434,FP,5,"frozenset({0, 1})",37.86800728888888,1 YOLO missed instances,label ambiguous (cosmetic vs structural),review label
+val/001595.jpg,001595.jpg,val,minor,random,0.2176278258314233,FP,1,frozenset({1}),40.7266144,4/5 label ambiguous or cosmetic-vs-structural (check manually),label ambiguous (cosmetic vs structural),review label
+val/000427.jpg,000427.jpg,val,minor,random,0.5213989561187473,FP,1,frozenset({1}),11.8190336,2 YOLO wrong class,label ambiguous (cosmetic vs structural),review label
+val/002412.jpg,002412.jpg,val,minor,random,0.1734604908265612,FP,2,"frozenset({0, 1})",27.43989778110944,1 YOLO missed instances,box area inaccurate,fix detector
+val/002553.jpg,002553.jpg,val,minor,random,0.4436346433799102,FP,2,frozenset({2}),5.923053502994001,2 YOLO wrong class,label looks wrong,review label
+val/000332.jpg,000332.jpg,val,minor,random,0.94255575795637,FP,1,frozenset({3}),100.0,4/5 label ambiguous or cosmetic-vs-structural (check manually),label looks wrong,review label
+val/001445.jpg,001445.jpg,val,minor,random,0.8175168619875038,FP,1,frozenset({4}),27.389952760000003,4/5 label ambiguous or cosmetic-vs-structural (check manually),label looks wrong,review label
+val/001974.jpg,001974.jpg,val,minor,random,0.8649448579521799,FP,3,"frozenset({1, 4})",80.07352334332833,4/5 label ambiguous or cosmetic-vs-structural (check manually),label looks wrong,review label
+val/002441.jpg,002441.jpg,val,minor,random,0.1838349469602693,FP,1,frozenset({0}),5.73411755319148,1 YOLO missed instances,YOLO missed instances,fix detector
+val/002625.jpg,002625.jpg,val,minor,random,0.6146285411207633,FP,2,"frozenset({0, 1})",19.90654687311178,1 YOLO missed instances,label ambiguous (cosmetic vs structural),review label
+val/002244.jpg,002244.jpg,val,minor,random,0.4482180409569015,FP,1,frozenset({1}),82.85885486018641,6 overcounted detections,label ambiguous (cosmetic vs structural),review label
+val/002755.jpg,002755.jpg,val,minor,random,0.9494303673341412,FP,2,frozenset({1}),51.7788796,2 YOLO wrong class,label ambiguous (cosmetic vs structural),review label
+val/001273.jpg,001273.jpg,val,minor,random,0.2271562703502267,FP,3,frozenset({1}),24.92706654666664,1 YOLO missed instances,overcounted detections,keep as limitation
+val/001771.jpg,001771.jpg,val,minor,random,0.2159530883719819,FP,1,frozenset({1}),34.1484367916042,4/5 label ambiguous or cosmetic-vs-structural (check manually),label ambiguous (cosmetic vs structural),review label
+val/000426.jpg,000426.jpg,val,severe,enriched,0.1422888974523158,FN,4,"frozenset({0, 1})",30.87647543988268,1 YOLO missed instances,damage type outside detector classes,keep as limitation
+val/003614.jpg,003614.jpg,val,moderate,enriched,0.1341789550106517,FN,3,"frozenset({1, 2})",33.89411424287856,1 YOLO missed instances,label ambiguous (cosmetic vs structural),review label

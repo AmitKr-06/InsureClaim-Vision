@@ -1,0 +1,7 @@
+manual_category,n,share_pct
+label ambiguous (cosmetic vs structural),25,46.3
+overcounted detections,10,18.5
+label looks wrong,9,16.7
+YOLO missed instances,5,9.3
+box area inaccurate,4,7.4
+damage type outside detector classes,1,1.9

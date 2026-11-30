@@ -1,0 +1,7 @@
+metric,value
+low_median_inr,7200.0
+low_mean_inr,10974.368421052632
+high_median_inr,10800.0
+high_mean_inr,16461.526315789473
+batch_total_low,208513.0
+batch_total_high,312769.0
