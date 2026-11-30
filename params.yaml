@@ -5,3 +5,8 @@ classification:
 detection:
   confidence_threshold: 0.3
   image_level_threshold: 0.6
+severity:
+  business_cost_fn: 3
+  business_cost_fp: 1
+  model: CatBoost
+  threshold: 0.15000000000000002

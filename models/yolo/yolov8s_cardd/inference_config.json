@@ -14,7 +14,7 @@
   "max_det": 300,
   "image_level_threshold": 0.6,
   "classifier_threshold": 0.25,
-  "median_latency_ms_rtx3050": 21.9,
+  "median_latency_ms_rtx3050": 21.98,
   "versions": {
     "ultralytics": "8.4.216",
     "torch": "2.5.1+cu121"
