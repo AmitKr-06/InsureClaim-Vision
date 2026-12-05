@@ -1,3 +1,0 @@
-version,accuracy,f1_macro,recall,precision,roc_auc,n_positive
-"OLD (v1, 10 features, 56 pos)",0.78,0.725,0.695,0.541,,56
-"NEW (v2, 9 features, 86 pos)",0.737,0.708,0.652,0.589,0.785,86
