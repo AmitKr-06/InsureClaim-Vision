@@ -1,187 +1,80 @@
-"""
-Custom exceptions for InsureClaim-Vision pipeline.
+import sys
+from src.logger import get_logger
 
-Provides structured error types with context for debugging pipeline stages.
-"""
 
-from typing import Any, Dict, Optional
+logger = get_logger(__name__)
+
+def error_message_detail(error: Exception, error_detail: sys) -> str:
+    """
+    Extracts detailed error information including file name, line number, and the error message.
+
+    :param error: The exception (or message) that occurred.
+    :param error_detail: The sys module to access traceback details.
+    :return: A formatted error message string.
+    """
+    exc_tb = error_detail.exc_info()[2] if error_detail is not None else None
+
+    if exc_tb is None:            # raised outside an except block: no traceback available
+        error_message = f"Error occurred: {str(error)}"
+    else:
+        while exc_tb.tb_next is not None:              # go to the innermost frame, where the error originated
+            exc_tb = exc_tb.tb_next
+        file_name = exc_tb.tb_frame.f_code.co_filename
+        line_number = exc_tb.tb_lineno
+        error_message = (f"Error occurred in python script: [{file_name}] "
+                         f"at line number [{line_number}]: {str(error)}")
+
+        logger.error(error_message)
+        return error_message
 
 
 class InsureClaimError(Exception):
-    """Base exception for all InsureClaim-Vision errors."""
-
-    def __init__(self, message: str, context: Optional[Dict[str, Any]] = None):
-        super().__init__(message)
-        self.message = message
-        self.context = context or {}
+    """Base exception for the InsureClaim-Vision application."""
+    def __init__(self, error_message: str, error_detail: sys = sys):
+        super().__init__(error_message)
+        self.error_message = error_message_detail(error_message, error_detail)
 
     def __str__(self) -> str:
-        if self.context:
-            ctx_str = ", ".join(f"{k}={v}" for k, v in self.context.items())
-            return f"{self.message} [{ctx_str}]"
-        return self.message
+        return self.error_message
 
 
-# ─── Configuration / Artifact Errors ────────────────────────────────────────
+# Config / artifacts
+class ConfigError(InsureClaimError): """Invalid or missing configuration."""
+class ArtifactNotFoundError(ConfigError): """A model, config or data artifact does not exist."""
+class ChecksumMismatchError(ConfigError): """An artifact's hash differs from the frozen contract."""
 
-class ConfigError(InsureClaimError):
-    """Raised when configuration is missing, invalid, or inconsistent."""
-    pass
+# Data
+class DataError(InsureClaimError): """Problem with input data."""
+class DatasetNotFoundError(DataError): """A dataset folder or file is missing."""
+class InvalidImageError(DataError): """Unreadable, too small or near-uniform image."""
+class LabelError(DataError): """Missing or inconsistent labels."""
 
+# Model
+class ModelError(InsureClaimError): """Problem with a model."""
+class ModelLoadError(ModelError): """A model could not be loaded."""
+class InferenceError(ModelError): """A model failed during prediction."""
+class EmptyPredictionError(InferenceError): """A model returned no usable output."""
 
-class ArtifactNotFoundError(InsureClaimError):
-    """Raised when a required model weight, config file, or data artifact is missing."""
-    pass
+# Pipeline stages
+class PipelineError(InsureClaimError): """Failure in a pipeline stage."""
+class VehicleGateError(PipelineError): """Vehicle-presence gate failed."""
+class DamageClassifierError(PipelineError): """Damaged/whole classifier stage failed."""
+class DamageDetectionError(PipelineError): """Damage YOLO stage failed."""
+class SeverityEstimationError(PipelineError): """Severity or risk stage failed."""
+class CostEstimationError(PipelineError): """Cost estimate stage failed."""
 
-
-class ChecksumMismatchError(InsureClaimError):
-    """Raised when an artifact's checksum doesn't match expected value."""
-    pass
-
-
-# ─── Data / Input Errors ────────────────────────────────────────────────────
-
-class DataError(InsureClaimError):
-    """Base class for data-related errors."""
-    pass
-
-
-class DatasetNotFoundError(DataError):
-    """Raised when a required dataset split or folder is missing."""
-    pass
-
-
-class InvalidImageError(DataError):
-    """Raised when an image cannot be read, is corrupt, or fails validation."""
-    pass
+# Validation
+class ValidationError(InsureClaimError): """A validation check failed."""
+class ContractViolationError(ValidationError): """Runtime config differs from the frozen contract."""
+class ParityCheckError(ValidationError): """Production output differs from the notebook reference."""
 
 
-class LabelError(DataError):
-    """Raised when labels are missing, malformed, or inconsistent."""
-    pass
-
-
-# ─── Model / Inference Errors ──────────────────────────────────────────────
-
-class ModelError(InsureClaimError):
-    """Base class for model-related errors."""
-    pass
-
-
-class ModelLoadError(ModelError):
-    """Raised when model weights fail to load (architecture mismatch, corrupt file, etc.)."""
-    pass
-
-
-class InferenceError(ModelError):
-    """Raised when model inference fails unexpectedly."""
-    pass
-
-
-class EmptyPredictionError(ModelError):
-    """Raised when model returns no predictions but at least one was expected."""
-    pass
-
-
-# ─── Pipeline Stage Errors ─────────────────────────────────────────────────
-
-class PipelineError(InsureClaimError):
-    """Base class for pipeline stage errors."""
-    pass
-
-
-class VehicleGateError(PipelineError):
-    """Raised when vehicle detection gate fails or returns unexpected results."""
-    pass
-
-
-class DamageClassifierError(PipelineError):
-    """Raised when damage classification fails or returns unexpected results."""
-    pass
-
-
-class DamageDetectionError(PipelineError):
-    """Raised when damage YOLO detection fails or returns unexpected results."""
-    pass
-
-
-class SeverityEstimationError(PipelineError):
-    """Raised when severity model inference fails."""
-    pass
-
-
-class CostEstimationError(PipelineError):
-    """Raised when cost calculation fails."""
-    pass
-
-
-# ─── Validation / Contract Errors ──────────────────────────────────────────
-
-class ValidationError(InsureClaimError):
-    """Raised when pipeline output validation fails."""
-    pass
-
-
-class ContractViolationError(ValidationError):
-    """Raised when an input/output contract (e.g., input_gate_contract.json) is violated."""
-    pass
-
-
-class ParityCheckError(ValidationError):
-    """Raised when frozen pipeline parity check fails."""
-    pass
-
-
-# ─── Utility ────────────────────────────────────────────────────────────────
-
-def wrap_error(
-    error: Exception,
-    stage: str,
-    context: Optional[Dict[str, Any]] = None,
-) -> InsureClaimError:
+def wrap_error(error: Exception, exc_class=InsureClaimError, message: str = None,
+               error_detail: sys = sys) -> InsureClaimError:
     """
-    Wrap a generic exception into an InsureClaimError with stage context.
-
-    Usage:
-        try:
-            model.predict(image)
-        except Exception as e:
-            raise wrap_error(e, "damage_detection", {"image": image_path})
+    Wraps a low-level exception in a project exception, keeping the original as the cause.
+    Usage:  raise wrap_error(e, ModelLoadError, "Could not load damage YOLO") from e
     """
-    ctx = {"stage": stage}
-    if context:
-        ctx.update(context)
-    return InsureClaimError(f"{stage}: {error}", ctx)
-
-
-__all__ = [
-    # Base
-    "InsureClaimError",
-    # Config/Artifacts
-    "ConfigError",
-    "ArtifactNotFoundError",
-    "ChecksumMismatchError",
-    # Data
-    "DataError",
-    "DatasetNotFoundError",
-    "InvalidImageError",
-    "LabelError",
-    # Model
-    "ModelError",
-    "ModelLoadError",
-    "InferenceError",
-    "EmptyPredictionError",
-    # Pipeline
-    "PipelineError",
-    "VehicleGateError",
-    "DamageClassifierError",
-    "DamageDetectionError",
-    "SeverityEstimationError",
-    "CostEstimationError",
-    # Validation
-    "ValidationError",
-    "ContractViolationError",
-    "ParityCheckError",
-    # Util
-    "wrap_error",
-]
+    new_error = exc_class(message or str(error), error_detail)
+    new_error.__cause__ = error
+    return new_error
