@@ -9,9 +9,6 @@ Modules:
 from src.logger import (
     configure_logger,
     get_logger,
-    set_console_level,
-    set_file_level,
-    setup_notebook_logging,
 )
 
 from src.exception import (
@@ -52,9 +49,6 @@ __all__ = [
     # Logger
     "configure_logger",
     "get_logger",
-    "set_console_level",
-    "set_file_level",
-    "setup_notebook_logging",
     # Exceptions
     "InsureClaimError",
     "ConfigError",

@@ -70,6 +70,14 @@
     "high_at_or_above": 0.7
   },
   "yolo_conf_threshold": 0.3,
+  "yolo_inference": {
+    "conf": 0.3,
+    "iou": 0.7,
+    "imgsz": 640,
+    "max_det": 300,
+    "agnostic_nms": false
+  },
+  "source_notebooks": "09_severity_cost_estimation, 10_inference_pipeline_validation",
   "yolo_weights": "..\\models\\yolo\\yolov8s_cardd\\weights\\best.pt",
   "yolo_weights_md5": "0588ce393cc9d1ded5affe6087782b9c",
   "currency": "INR",
