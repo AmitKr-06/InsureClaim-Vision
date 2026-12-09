@@ -1,0 +1,5 @@
+outs:
+- md5: a3c23439cffb07fbee6e8f0ee20d5ecb
+  size: 2364
+  hash: md5
+  path: pipeline_config.json
