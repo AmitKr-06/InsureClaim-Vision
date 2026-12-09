@@ -74,3 +74,17 @@ class FraudStatus:
     NO_RULE_TRIGGERED = "no_rule_triggered"
     REVIEW_REQUIRED = "review_required"
     INSUFFICIENT_INFORMATION = "insufficient_information"
+
+
+# Preprocessing constants (frozen from NB03 / NB10 / NB11) 
+
+# ImageNet normalization used for ResNet18 (EXP-03). Must match NB03 train_transforms.
+IMAGENET_MEAN = (0.485, 0.456, 0.406)
+IMAGENET_STD = (0.229, 0.224, 0.225)
+
+# ResNet18 damage classifier expects 224x224 after Resize(256) + CenterCrop(224).
+RESNET_RESIZE = 256
+RESNET_INPUT_SIZE = 224
+
+# YOLO detector input size (frozen from NB08).
+YOLO_IMGSZ = 640
