@@ -170,6 +170,9 @@ notebooks/yolov8s.pt
 models/yolo/**/*.pt
 !models/yolo/yolov8s_cardd/weights/best.pt
 
+# DVC pipeline outputs
+reports/metrics/
+
 # Conda environments
 conda-meta/
 
