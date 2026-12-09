@@ -85,14 +85,10 @@ class SeverityAndCostConfig:
     severity_weights_path: Path
     severity_sha256: str
     class_order: Tuple[str, ...]
-    features: Tuple[str, ...]            # the features, in the order the models were trained on
+    features: Tuple[str, ...]
     low_below: float
     high_at_or_above: float
-    yolo_conf: float                     # severity-stage YOLO profile (separate from the gate profile)
-    yolo_iou: float
-    yolo_imgsz: int
-    yolo_max_det: int
-    yolo_agnostic_nms: bool
+    yolo_conf: float
     cost_table_inr: Dict[str, float]
     severity_multipliers: Tuple[float, ...]
     cost_band: float
@@ -270,10 +266,6 @@ def _parse_severity_and_cost(sec: dict, verify_hashes: bool) -> SeverityAndCostC
         severity_weights_path=sev_path, severity_sha256=sev_sha,
         class_order=class_order, features=features, low_below=low, high_at_or_above=high,
         yolo_conf=_number(_get(y, "conf", f"{name}.yolo"), f"{name}.yolo.conf", 0.0, 1.0),
-        yolo_iou=_number(_get(y, "iou", f"{name}.yolo"), f"{name}.yolo.iou", 0.0, 1.0),
-        yolo_imgsz=int(_number(_get(y, "imgsz", f"{name}.yolo"), f"{name}.yolo.imgsz", 32, 10000)),
-        yolo_max_det=int(_number(_get(y, "max_det", f"{name}.yolo"), f"{name}.yolo.max_det", 1, 100000)),
-        yolo_agnostic_nms=bool(_get(y, "agnostic_nms", f"{name}.yolo")),
         cost_table_inr=table, severity_multipliers=mult,
         cost_band=_number(_get(cost, "cost_band", f"{name}.cost"), f"{name}.cost.cost_band", 0.0, 1.0),
         currency=str(_get(cost, "currency", f"{name}.cost")),
