@@ -5,8 +5,8 @@ stages:
     deps:
     - path: configs/input_gate_contract.json
       hash: md5
-      md5: 9125265f9b35db1fb816a10adbbda944
-      size: 1910
+      md5: 43d5e063d2e27325b14b44a15ab15596
+      size: 4180
     - path: models
       hash: md5
       md5: bf706729115cfc068dc68021c63e56c1.dir
