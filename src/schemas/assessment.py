@@ -1,106 +1,129 @@
 """
-Pydantic schemas for the advisory assessment response.
+Response schemas for the advisory assessment (what the API returns). They mirror, field for field, the dict
+that ClaimPipeline.assess() builds (src/pipeline.py + src/severity/assess.py).
 
-These models define the contract between the pipeline and the API.
-Every field matches the Notebook 10 output, with additions for gates
-and explicit nullability.
+Every model rejects unknown fields (extra="forbid"): if the pipeline gains a field and this file is not
+updated, validation fails in tests instead of the API silently dropping it.
 
-No defaults are hidden: a field that can be absent is Optional and
-documented as such.
+The result is advisory only. There is no "approved" or "rejected" anywhere: the adjuster decides.
 """
-from datetime import datetime
 from typing import Dict, List, Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
-class GateResult(BaseModel):
-    """Output of one input gate (vehicle or damage)."""
-    passed: bool
-    status: str                                   # e.g. "vehicle_detected", "no_vehicle_detected"
-    confidence: Optional[float] = None            # gate confidence if applicable
+# Base class: no unknown fields.
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+# Result of the file checks (image_validator.validate_image).
+class InputCheck(_Strict):
+    valid: bool
+    reason_code: Optional[str] = None            # "unreadable", "too_small", "near_uniform", ... None when valid
     message: str = ""
-    warnings: List[str] = Field(default_factory=list)
+    width: Optional[int] = None
+    height: Optional[int] = None
+    gray_std: Optional[float] = None
+    format: Optional[str] = None
+    file_bytes: Optional[int] = None
 
 
-class Detection(BaseModel):
-    """One damage detection box."""
-    class_id: int
-    class_name: str                               # "dent", "scratch", ...
+# COCO vehicle gate signal (vehicle_gate.check_vehicle).
+class VehicleSignal(_Strict):
+    state: Literal["absent", "uncertain", "present"]
+    vehicle_class: Optional[str] = None
+    confidence: Optional[float] = None
+    n_detections: int
+
+
+# Damage classifier signal (damage_classifier.check_damage).
+class ClassifierSignal(_Strict):
+    state: Literal["damaged", "whole", "uncertain"]
+    prob_damaged: float
+
+
+# The gate section: the policy outcome plus every signal behind it.
+class GateSection(_Strict):
+    outcome: str                                  # one of constants.Outcome
+    reason: str
+    manual_review: bool
+    vehicle: Optional[VehicleSignal] = None       # None when the image was invalid
+    damage_classifier: Optional[ClassifierSignal] = None
+    yolo_gate_boxes: Optional[int] = None
+
+
+# One damage box. bbox is [x, y, width, height], all as fractions of the image.
+class Detection(_Strict):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+    class_name: str = Field(alias="class")
     confidence: float
-    bbox: List[float]                             # [x1, y1, x2, y2] normalized 0-1
-    area_pct: float                               # box area as % of image
+    bbox: List[float]
 
 
-class DamageDetectionResult(BaseModel):
-    """All damage boxes from the YOLO detector."""
-    total_detections: int
-    detections: List[Detection] = Field(default_factory=list)
+# Repair cost range in INR.
+class CostRange(_Strict):
+    low: int
+    high: int
+
+
+class CostEstimate(_Strict):
+    plain: CostRange
+    merged: CostRange
+    primary: str
+    currency: str
+
+
+# Severity part (src/severity/assess.py). Fields are None when no damage box was found.
+class SeverityAssessment(_Strict):
     detection_status: Literal["damage_detected", "no_damage_detected"]
+    risk_assessment: str                          # triage tier, or "requires_manual_review"
+    detections: List[Detection]
+    risk_score: Optional[float] = None
+    triage_tier: Optional[Literal["low_risk_preliminary", "human_review", "priority_inspection"]] = None
+    severity_class: Optional[Literal["minor", "moderate", "severe"]] = None
+    severity_probs: Optional[Dict[str, float]] = None
+    models_disagree: Optional[bool] = None
+    expected_multiplier: Optional[float] = None
+    cost_estimate: Optional[CostEstimate] = None
+    cost_status: Literal["illustrative", "not_available"]
+    warnings: List[str]
 
 
-class RiskAssessment(BaseModel):
-    """Binary risk model output and triage tier."""
-    score: float                                  # P(moderate_or_severe)
-    triage: Literal["low_risk_preliminary", "human_review", "priority_inspection"]
-    calibrated: bool = False                      # always False; documented limitation
-
-
-class SeverityAssessment(BaseModel):
-    """3-class severity model output (exploratory)."""
-    predicted_class: Literal["minor", "moderate", "severe"]
-    class_probs: Dict[str, float]                 # {"minor": 0.6, "moderate": 0.3, "severe": 0.1}
-    expected_multiplier: float                    # P(minor)*1.0 + P(mod)*1.6 + P(sev)*2.5
-    exploratory: bool = True
-
-
-class RepairCost(BaseModel):
-    """Illustrative INR cost estimate."""
-    currency: Literal["INR"] = "INR"
-    plain_sum: int                                # sum of per-box cost x multiplier
-    merged_sum: int                               # after same-class IoU 0.7 dedup
-    lower_bound: int                              # 0.8 x plain_sum
-    upper_bound: int                              # 1.2 x plain_sum
-    illustrative: bool = True                     # always True; documented limitation
-
-
-class ModelVersions(BaseModel):
-    """Frozen model identifiers for audit and reproducibility."""
-    yolo_weights_md5: str
+# Identifiers stored with every result (short SHA-256 of each model file, library versions, thresholds).
+class ModelVersions(_Strict):
+    vehicle_gate_sha256: str
+    damage_classifier_sha256: str
+    damage_yolo_sha256: str
+    risk_model_sha256: str
+    severity_model_sha256: str
     ultralytics: str
-    risk_model: str
     risk_threshold: float
     triage_high_cut: float
     severity_model: str
-    config_version: str
 
 
-class AssessmentResponse(BaseModel):
-    """Full advisory response for one image."""
-    claim_id: Optional[str] = None
-    assessment_id: Optional[str] = None
-    assessment_status: Literal["completed", "rejected", "error"]
-    decision: Literal["advisory_only"] = "advisory_only"
-
-    gates: Dict[str, GateResult]                  # {"vehicle_gate": ..., "damage_gate": ...}
-    damage_detection: Optional[DamageDetectionResult] = None
-    risk_assessment: Optional[RiskAssessment] = None
-    severity: Optional[SeverityAssessment] = None
-    repair_cost: Optional[RepairCost] = None
-
-    warnings: List[str] = Field(default_factory=list)
+# Successful run (status "ok"). severity_assessment is None unless the policy said continue_to_severity.
+class AssessmentResponse(_Strict):
+    status: Literal["ok"]
+    decision: Literal["advisory_only"]
+    adjuster_review_required: Literal[True]
+    image: str
+    input_check: InputCheck
+    gate: GateSection
+    severity_assessment: Optional[SeverityAssessment] = None
     model_versions: ModelVersions
-    disclaimer: str = (
-        "Advisory only: no claim is approved or rejected by this output. "
-        "Final decisions require human adjuster review."
-    )
-    generated_at: datetime = Field(default_factory=datetime.utcnow)
+    disclaimer: str
 
 
-class ErrorResponse(BaseModel):
-    """Structured error when the image or request fails validation."""
-    assessment_status: Literal["error"] = "error"
-    decision: Literal["advisory_only"] = "advisory_only"
-    error_code: str                               # "file_not_found", "unreadable", ...
+# A model or server failure (status "error"). Bad images are NOT errors: they come back as a normal result
+# with the outcome invalid_image_request_new_upload.
+class ErrorResponse(_Strict):
+    status: Literal["error"]
+    decision: Literal["advisory_only"]
+    adjuster_review_required: Literal[True]
+    image: str
+    error: str
     message: str
-    warnings: List[str] = Field(default_factory=list)
+    model_versions: ModelVersions
+    disclaimer: str
