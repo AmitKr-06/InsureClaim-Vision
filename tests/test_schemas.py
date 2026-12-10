@@ -1,60 +1,47 @@
 """
-Sanity checks for the assessment schemas.
-Just verifies construction and serialization; no model logic.
+Tests for the response schemas: every real pipeline result must fit them and survive a round trip unchanged,
+and unknown fields or a decision other than "advisory_only" must be refused.
 """
-from datetime import datetime
+import pytest
+from pydantic import ValidationError
 
-from src.schemas.assessment import (
-    AssessmentResponse, DamageDetectionResult, Detection,
-    GateResult, ModelVersions, RepairCost, RiskAssessment, SeverityAssessment,
-)
+from src.constants import ALL_OUTCOMES, DATA_DIR
+from src.pipeline import ClaimPipeline
+from src.schemas.assessment import AssessmentResponse, ErrorResponse
 
-
-def test_minimal_response_serializes():
-    resp = AssessmentResponse(
-        assessment_status="completed",
-        gates={
-            "vehicle_gate": GateResult(passed=True, status="vehicle_detected", confidence=0.9),
-            "damage_gate": GateResult(passed=True, status="damage_detected", confidence=0.8),
-        },
-        model_versions=ModelVersions(
-            yolo_weights_md5="abc123",
-            ultralytics="8.4.216",
-            risk_model="CatBoost",
-            risk_threshold=0.15,
-            triage_high_cut=0.7,
-            severity_model="LogisticRegression",
-            config_version="1.0.0",
-        ),
-    )
-    data = resp.model_dump()
-    assert data["decision"] == "advisory_only"
-    assert data["assessment_status"] == "completed"
-    assert "vehicle_gate" in data["gates"]
+CARDD_TEST = DATA_DIR / "processed" / "cardd_yolo" / "images" / "test"
 
 
-def test_full_response_serializes():
-    resp = AssessmentResponse(
-        assessment_status="completed",
-        gates={
-            "vehicle_gate": GateResult(passed=True, status="vehicle_detected"),
-            "damage_gate": GateResult(passed=True, status="damage_detected"),
-        },
-        damage_detection=DamageDetectionResult(
-            total_detections=1,
-            detections=[Detection(class_id=0, class_name="dent", confidence=0.9, bbox=[0.1, 0.2, 0.3, 0.4], area_pct=2.0)],
-            detection_status="damage_detected",
-        ),
-        risk_assessment=RiskAssessment(score=0.42, triage="human_review"),
-        severity=SeverityAssessment(predicted_class="moderate", class_probs={"minor": 0.3, "moderate": 0.6, "severe": 0.1}, expected_multiplier=1.55),
-        repair_cost=RepairCost(plain_sum=24750, merged_sum=24750, lower_bound=19800, upper_bound=29700),
-        model_versions=ModelVersions(
-            yolo_weights_md5="abc123", ultralytics="8.4.216",
-            risk_model="CatBoost", risk_threshold=0.15, triage_high_cut=0.7,
-            severity_model="LogisticRegression", config_version="1.0.0",
-        ),
-    )
-    data = resp.model_dump()
-    assert data["repair_cost"]["illustrative"] is True
-    assert data["severity"]["exploratory"] is True
-    assert data["risk_assessment"]["calibrated"] is False
+@pytest.fixture(scope="module")
+def results():
+    pipeline = ClaimPipeline()
+    files = sorted(CARDD_TEST.glob("*.jpg"))[:6]
+    if not files:
+        pytest.skip("CarDD images not available")
+    return [pipeline.assess(p) for p in files] + [pipeline.assess(b"not an image")]
+
+
+def test_real_results_fit_the_schema(results):
+    for out in results:
+        assert AssessmentResponse.model_validate(out).gate.outcome in ALL_OUTCOMES
+
+
+def test_round_trip_loses_nothing(results):
+    for out in results:
+        assert AssessmentResponse.model_validate(out).model_dump(by_alias=True) == out
+
+
+def test_unknown_field_and_wrong_decision_are_refused(results):
+    out = results[0]
+    with pytest.raises(ValidationError):
+        AssessmentResponse.model_validate({**out, "new_field": 1})
+    with pytest.raises(ValidationError):
+        AssessmentResponse.model_validate({**out, "decision": "approved"})
+
+
+def test_error_response_shape(results):
+    out = results[0]
+    error = {"status": "error", "decision": "advisory_only", "adjuster_review_required": True,
+             "image": out["image"], "error": "processing_failed", "message": "example",
+             "model_versions": out["model_versions"], "disclaimer": out["disclaimer"]}
+    assert ErrorResponse.model_validate(error).error == "processing_failed"
