@@ -42,7 +42,7 @@ def add_image(db: Session, actor: str, claim_id: str, storage_path: str, origina
 
 
 # Stores one pipeline result (the dict from ClaimPipeline.assess) as a new assessment with its boxes.
-def save_assessment(db: Session, image: ClaimImage, result: Dict) -> Assessment:
+def save_assessment(db: Session, image: ClaimImage, result: Dict, actor: str = "system") -> Assessment:
     severity = result.get("severity_assessment") or {}
     cost = (severity.get("cost_estimate") or {}).get("plain")
     gate = result.get("gate") or {}
@@ -61,7 +61,7 @@ def save_assessment(db: Session, image: ClaimImage, result: Dict) -> Assessment:
         x, y, w, h = d["bbox"]
         db.add(DamageDetection(assessment_id=assessment.assessment_id, damage_class=d["class"],
                                confidence=d["confidence"], bbox_x=x, bbox_y=y, bbox_w=w, bbox_h=h))
-    _audit(db, "system", "assessment_created", "assessment", assessment.assessment_id,
+    _audit(db, actor, "assessment_created", "assessment", assessment.assessment_id,
            {"image_id": image.image_id, "outcome": assessment.outcome, "status": assessment.status})
     db.commit()
     return assessment
@@ -89,4 +89,40 @@ def add_review(db: Session, actor: str, assessment_id: str, decision: str, comme
 # All assessments of a claim, newest first.
 def list_assessments(db: Session, claim_id: str) -> List[Assessment]:
     query = select(Assessment).where(Assessment.claim_id == claim_id).order_by(Assessment.created_at.desc())
+    return list(db.scalars(query))
+
+
+# Getters used by the routes.
+def get_claim(db: Session, claim_id: str) -> Optional[Claim]:
+    return db.get(Claim, claim_id)
+
+
+def get_image(db: Session, image_id: str) -> Optional[ClaimImage]:
+    return db.get(ClaimImage, image_id)
+
+
+def get_assessment(db: Session, assessment_id: str) -> Optional[Assessment]:
+    return db.get(Assessment, assessment_id)
+
+
+# The copy of this exact file (same hash) already stored for this claim, if any.
+def find_image(db: Session, claim_id: str, sha256: str) -> Optional[ClaimImage]:
+    query = select(ClaimImage).where(ClaimImage.claim_id == claim_id, ClaimImage.sha256 == sha256)
+    return db.scalars(query).first()
+
+
+# The most recently uploaded image of a claim.
+def latest_image(db: Session, claim_id: str) -> Optional[ClaimImage]:
+    query = select(ClaimImage).where(ClaimImage.claim_id == claim_id).order_by(ClaimImage.uploaded_at.desc())
+    return db.scalars(query).first()
+
+
+def list_reviews(db: Session, assessment_id: str) -> List[AdjusterReview]:
+    query = select(AdjusterReview).where(AdjusterReview.assessment_id == assessment_id).order_by(AdjusterReview.reviewed_at)
+    return list(db.scalars(query))
+
+
+# List claims, newest first (used by the dashboard).
+def list_claims(db: Session, limit: int = 100, offset: int = 0) -> List[Claim]:
+    query = select(Claim).order_by(Claim.created_at.desc()).limit(limit).offset(offset)
     return list(db.scalars(query))

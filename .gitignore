@@ -237,3 +237,6 @@ __marimo__/
 .streamlit/secrets.toml
 notebooks/catboost_info/
 catboost_info/
+
+*.db
+storage/
